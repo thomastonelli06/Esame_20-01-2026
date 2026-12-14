@@ -22,7 +22,7 @@ class DAO:
         return result
 
     @staticmethod
-    def get_nodi_artista(self, n_alb, dict_artista):
+    def get_nodi_artista(n_alb, dict_artista):
         conn = DBConnect.get_connection()
         result = []
         cursor = conn.cursor(dictionary=True)
@@ -39,6 +39,36 @@ class DAO:
         cursor.close()
         conn.close()
         return result
+
+
+    def get_archi(self, dict_artista):
+        conn = DBConnect.get_connection()
+        result = []
+        cursor = conn.cursor(dictionary=True)
+        query = """
+                                SELECT a1.artist_id AS art1 , a2.artist_id AS art2, COUNT(DISTINCT genre) AS peso
+                                FROM album a1, album a2 , track t1, track t2 
+                                WHERE a1.id = t1.album_id 
+                                AND a2.id = t2.album_id 
+                                AND t1.genre = t2.genre
+                                AND alb1.artist_id < alb2.artist_id
+                                GROUP BY a1.artist_id, a2.artist_id
+                                 
+                                
+                                
+                                
+                                """
+        cursor.execute(query)
+        for row in cursor:
+            artist1 = dict_artista[row['art1']]
+            artist2 = dict_artista[row['art2']]
+            peso = dict_artista[row['peso']]
+
+            result.append((artist1,artist2,peso))
+        cursor.close()
+        conn.close()
+        return result
+
 
 
 

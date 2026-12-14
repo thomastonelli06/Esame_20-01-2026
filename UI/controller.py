@@ -8,7 +8,7 @@ class Controller:
         self._model = model
 
     def handle_create_graph(self, e):
-        self._model.build_graph()
+
         try:
             n_alb = int(self._view.txtNumAlbumMin.value)
         except (ValueError, TypeError):
