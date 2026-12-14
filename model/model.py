@@ -23,15 +23,27 @@ class Model:
         return
 
     def load_archi(self):
-        DAO.get_archi()
+
+        return DAO.get_archi(self._artists_dict)
 
 
     def build_graph(self,min_albums):
         self._graph.clear()
         self.load_artists_with_min_albums(min_albums)
-
-
         self._graph.add_nodes_from(self._artists_min_album_list)
+        lista_tuple = self.load_archi()
+        for art1, art2, peso in lista_tuple:
+            if art1 in self._artists_min_album_list and art2 in self._artists_min_album_list:
+                self._graph.add_edge(art1, art2, weight=peso)
+
+
+
         print(f"Nodi: {self._graph.number_of_nodes()}")
+
+    def get_numero_nodi(self):
+        return self._graph.number_of_nodes()
+
+    def get_numero_archi(self):
+        return self._graph.number_of_edges()
 
 

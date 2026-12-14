@@ -21,7 +21,22 @@ class Controller:
 
         self._model.build_graph(n_alb)
 
+        num_nodi = self._model.get_numero_nodi()
+        num_archi = self._model.get_numero_archi()
+
+        self._view.txt_result.controls.clear()
+        self._view.txt_result.controls.append(ft.Text(f"numero nodi: {num_nodi}"))
+        self._view.txt_result.controls.append(ft.Text(f"numero archi: {num_archi}"))
+
+        for artista in self._model._artists_min_album_list:
+            self._view.ddArtist.options.append(ft.DropdownOption(
+                                            key=str(artista.id),
+                                            text=artista.name))
+
+        self._view.ddArtist.disabled = 0
+        self._view.btnArtistsConnected.disabled = 0
+
     def handle_connected_artists(self, e):
-        pass
+        n
 
 
