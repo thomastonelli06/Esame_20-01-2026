@@ -62,12 +62,31 @@ class DAO:
         for row in cursor:
             artist1 = dict_artista[row['art1']]
             artist2 = dict_artista[row['art2']]
-            peso = dict_artista[row['peso']]
+            peso = row['peso']
 
             result.append((artist1,artist2,peso))
         cursor.close()
         conn.close()
         return result
+
+    def get_artist_dmin(d_min, dict_artista):
+        conn = DBConnect.get_connection()
+        result = []
+        cursor = conn.cursor(dictionary=True)
+        query = """
+                        SELECT a.artist_id AS art
+                        FROM track t, album a
+                        WHERE a.id = t.album_id 
+                        AND t.milliseconds >= %s
+                        """
+        cursor.execute(query,(d_min,))
+        for row in cursor:
+            artist = dict_artista[row['art']]
+            result.append(artist)
+        cursor.close()
+        conn.close()
+        return result
+
 
 
 

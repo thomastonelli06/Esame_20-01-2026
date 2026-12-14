@@ -81,7 +81,8 @@ class View:
 
         self.btnSearchArtists = ft.Button(
             content="Cerca cammino da artista",
-            disabled=True
+            disabled=True,
+            on_click=self._controller.handle_search_artists
         )
 
         row3 = ft.Row(
