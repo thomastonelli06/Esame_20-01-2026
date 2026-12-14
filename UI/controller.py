@@ -87,6 +87,8 @@ class Controller:
 
 
     def handle_search_artists(self, e):
+
+        self._view.txt_result.controls.clear()
         selezionato = self._view.ddArtist.value
         if selezionato is None:
             self._view.show_alert("Seleziona un artista.")

@@ -68,7 +68,7 @@ class Model:
 
     def get_artista_dmin(self,dmin):
         self._artisti_dmin.clear()
-        self._artisti_dmin =  DAO.get_artist_dmin(dmin,self._artists_min_album_dict)
+        self._artisti_dmin =  DAO.get_artist_dmin(dmin,self._artists_dict)
 
     def cerca_cammino(self, selezionato, d_min, n_art):
         #recuopero artisti di partenza e gli ammessi.
@@ -100,8 +100,8 @@ class Model:
                 if vicino in artisti_disponibili and vicino not  in lista_parziale:
                     lista_parziale.append(vicino)
                     peso = int(self._graph[artista_attuale][vicino]["weight"])
-                    pesotot += peso
-                    artisti_disponibili.pop(vicino)
-                    self.ricorsione(vicino,artisti_disponibili, n_art, lista_parziale, pesotot)
+
+
+                    self.ricorsione(vicino,artisti_disponibili, n_art, lista_parziale, pesotot + peso)
 
                     lista_parziale.pop()
