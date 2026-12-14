@@ -72,4 +72,36 @@ class Model:
 
     def cerca_cammino(self, selezionato, d_min, n_art):
         #recuopero artisti di partenza e gli ammessi.
+        self.get_artista_dmin(d_min)
+        artista_selezionato = self._artists_dict[selezionato]
+        artisti_ammessi_lista = self._artisti_dmin
 
+        self._cammino_migliore = []
+        self._peso_migliore = -5
+
+
+        self.ricorsione(artista_selezionato,artisti_ammessi_lista,n_art, [artista_selezionato], 0)
+
+        return self._cammino_migliore, self._peso_migliore
+
+    def ricorsione(self,artista_attuale, artisti_disponibili, n_art, lista_parziale : list, pesotot : int):
+
+        if len(lista_parziale) == n_art:
+            if pesotot > self._peso_migliore:
+                self._peso_migliore = pesotot
+                self._cammino_migliore = lista_parziale.copy()
+
+                return
+
+        else:
+            vicini = self._graph.neighbors(artista_attuale)
+
+            for vicino in vicini:
+                if vicino in artisti_disponibili and vicino not  in lista_parziale:
+                    lista_parziale.append(vicino)
+                    peso = int(self._graph[artista_attuale][vicino]["weight"])
+                    pesotot += peso
+                    artisti_disponibili.pop(vicino)
+                    self.ricorsione(vicino,artisti_disponibili, n_art, lista_parziale, pesotot)
+
+                    lista_parziale.pop()

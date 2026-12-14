@@ -53,8 +53,8 @@ class Controller:
         for vicino,peso in lista_collegati:
             self._view.txt_result.controls.append(ft.Text(f"vicino: {vicino.id},{vicino.name} ; generi in comune: {peso} "))
 
-        self._view.txtMinDuration = False
-        self._view.txtMaxArtists = False
+        self._view.txtMinDuration.disabled = False
+        self._view.txtMaxArtists.disabled = False
         self._view.btnSearchArtists.disabled = False
 
         self._view.update_page()
@@ -71,9 +71,11 @@ class Controller:
             n_art = int(self._view.txtMaxArtists.value)
             if d_min <= 0:
                 self._view.show_alert("Inserisci un numero intero valido positivo.")
+                return
             if n_art < 1 or n_art > (self._model.get_numero_nodi()):
-                self._view.show_alert("Inserisci un numero intero valido non superiore ai nodi.")
 
+                self._view.show_alert("Inserisci un numero intero valido non superiore ai nodi.")
+                return
             return d_min, n_art
 
         except (ValueError, TypeError):
@@ -96,10 +98,15 @@ class Controller:
 
         d_min, n_art = risultato
 
-        if d_min is None:
-            self._view.show_alert("Inserisci durata minima!.")
-        if n_art is None:
-            self._view.show_alert("Inserisci numero nodi max")
 
-        self._model.cerca_cammino(selezionato,d_min, n_art)
+
+        camm_migl , peso_migl = self._model.cerca_cammino(int(selezionato),d_min, n_art)
+
+        for art in camm_migl:
+            self._view.txt_result.controls.append(ft.Text(f"{art.id} , {art.name}"))
+
+        self._view.txt_result.controls.append(ft.Text(f"peso totale: {peso_migl}"))
+
+        self._view.update_page()
+
 

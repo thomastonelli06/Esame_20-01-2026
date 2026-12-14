@@ -69,16 +69,18 @@ class DAO:
         conn.close()
         return result
 
-    def get_artist_dmin(d_min, dict_artista):
+    @staticmethod
+    def get_artist_dmin(d_minuti, dict_artista):
         conn = DBConnect.get_connection()
         result = []
         cursor = conn.cursor(dictionary=True)
         query = """
-                        SELECT a.artist_id AS art
+                        SELECT DISTINCT a.artist_id AS  art
                         FROM track t, album a
                         WHERE a.id = t.album_id 
                         AND t.milliseconds >= %s
                         """
+        d_min = d_minuti * 60 * 1000
         cursor.execute(query,(d_min,))
         for row in cursor:
             artist = dict_artista[row['art']]
