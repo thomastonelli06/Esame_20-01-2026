@@ -3,9 +3,11 @@ from model.artist import Artist
 
 class DAO:
     def __init__(self):
+
         self._artists = {}
+        self._archi_artists = []
 
-
+    @staticmethod
     def get_all_artists(self):
 
         conn = DBConnect.get_connection()
@@ -52,16 +54,19 @@ class DAO:
 
         cursor = conn.cursor(dictionary=True)
         query = """
-                                SELECT alb.artist_id art1 , alb.artist_id art2, COUNT DISTINCT(*) as generecomune 
-                                FROM  track t, album alb1, album alb2
-                                WHERE t.album_id = alb1.id and t.artist_id = alb2.id
-                                GROUP BY art1, art2
+                                SELECT alb1.artist_id AS art1 , alb2.artist_id AS art2, COUNT DISTINCT(t1.genre_id) AS n_genre 
+                                FROM  track t1,track t1 album alb1, album alb2
+                                WHERE t1.album_id = alb1.id AND t2.album_id = alb2.id AND alb1.artist_id < alb2.artist_id
+                                GROUP BY alb1.artist_id, alb2.artist_id
                                 
                                 """
         cursor.execute(query)
         for row in cursor:
-            artist = Artist(id=row['id'], name=row['name'])
-            result.append(artist)
+            art1 = self._artists[row['art1']]
+            art2 = self._artists[row['art2']]
+            n_genre = row['n_genre']
+            result.append(art1, art2, n_genre)
+            self._archi_artists.append((art1, art2, n_genre))
         cursor.close()
         conn.close()
         return result
