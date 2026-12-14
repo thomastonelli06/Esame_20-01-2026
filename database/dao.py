@@ -20,3 +20,25 @@ class DAO:
         cursor.close()
         conn.close()
         return result
+
+    @staticmethod
+    def get_nodi_artista(self, n_alb, dict_artista):
+        conn = DBConnect.get_connection()
+        result = []
+        cursor = conn.cursor(dictionary=True)
+        query = """
+                        SELECT artist_id
+                        FROM album
+                        GROUP BY artist_id
+                        HAVING COUNT(*) >= %s
+                        """
+        cursor.execute(query, (n_alb,))
+        for row in cursor:
+            artist = dict_artista[row['artist_id']]
+            result.append(artist)
+        cursor.close()
+        conn.close()
+        return result
+
+
+
