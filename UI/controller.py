@@ -37,6 +37,16 @@ class Controller:
         self._view.btnArtistsConnected.disabled = 0
 
     def handle_connected_artists(self, e):
-        n
+        selezionato = self._view.ddArtist.value
+        if selezionato is None:
+            self._view.show_alert("Seleziona un artista.")
+            return
+        id_artista = int(selezionato)
 
+        artista = self._model._artists_min_album_dict[id_artista]
+        lista_collegati = self._model.ordina_vicini_pesati(artista)
+        self._view.txt_result.controls.clear()
+        for vicino,peso in lista_collegati:
+            self._view.txt_result.controls.append(ft.Text(f"vicino: {vicino.id},{vicino.name} ; generi in comune: {peso} "))
 
+        self._view.update_page()

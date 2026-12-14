@@ -1,3 +1,5 @@
+from operator import itemgetter
+
 import networkx as nx
 from database.dao import DAO
 
@@ -45,5 +47,17 @@ class Model:
 
     def get_numero_archi(self):
         return self._graph.number_of_edges()
+
+    def ordina_vicini_pesati(self,artista):
+        vicini = self._graph.neighbors(artista)
+        collegati = []
+        for vicino in vicini:
+            peso = (self._graph[artista][vicino]["weight"])
+            collegati.append((vicino, peso))
+
+        collegati.sort(key=itemgetter(1))
+
+        return collegati
+
 
 
